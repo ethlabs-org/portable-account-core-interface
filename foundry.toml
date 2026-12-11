@@ -1,0 +1,41 @@
+[profile.default]
+src = "src"
+test = "test"
+libs = ["lib"]
+out = "out"
+cache_path = "cache"
+# The compiler, EVM version and via-IR setting that account-abstraction v0.9.0 is built with.
+solc = "0.8.28"
+evm_version = "cancun"
+via_ir = true
+optimizer = true
+optimizer_runs = 200
+remappings = [
+    "pace/=src/",
+    "@account-abstraction/contracts/=lib/account-abstraction/contracts/",
+    "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+    "forge-std/=lib/forge-std/src/",
+    "lean-sphincs/=lib/lean-sphincs/evm/src/",
+]
+# The tests that use an EIP-7702 account set evm_version to "prague" for themselves.
+
+# One profile per implementation: FOUNDRY_PROFILE=lean forge test
+[profile.lean]
+src = "implementations/lean-account/src"
+test = "implementations/lean-account/test"
+out = "out/lean-account"
+cache_path = "cache/lean-account"
+# Its tests read one leanSphincs signature from a file.
+fs_permissions = [{ access = "read", path = "implementations/lean-account/test/fixtures" }]
+
+[profile.bunker]
+src = "implementations/bunker-account/src"
+test = "implementations/bunker-account/test"
+out = "out/bunker-account"
+cache_path = "cache/bunker-account"
+
+[fmt]
+line_length = 120
+
+[lint]
+lint_on_build = false
