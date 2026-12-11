@@ -2,7 +2,7 @@
 pragma solidity ^0.8.28;
 
 import {IAuthenticator} from "pace/IAccountActors.sol";
-import {ActorCheck} from "pace/ActorCheck.sol";
+import {ActorCheck} from "pace-reference/ActorCheck.sol";
 
 /// @title AllOfAuthenticator
 /// @notice Several keys as one actor, which signs when every one of them has signed. A row lets one actor act

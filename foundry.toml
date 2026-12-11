@@ -1,6 +1,7 @@
 [profile.default]
+# src/ holds the standard's interface and nothing else. The default profile tests the reference code.
 src = "src"
-test = "test"
+test = "reference/test"
 libs = ["lib"]
 out = "out"
 cache_path = "cache"
@@ -12,6 +13,7 @@ optimizer = true
 optimizer_runs = 200
 remappings = [
     "pace/=src/",
+    "pace-reference/=reference/src/",
     "@account-abstraction/contracts/=lib/account-abstraction/contracts/",
     "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
     "forge-std/=lib/forge-std/src/",

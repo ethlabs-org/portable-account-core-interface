@@ -1,6 +1,6 @@
 # Bunker mode account on PACE
 
-This is a bunker mode account built on the PACE rows. It follows `SimpleBunkerModeAccount` of [yoavw/bunker_mode_account](https://github.com/yoavw/bunker_mode_account): every key signs once, and each signature names the key that comes next.
+This is a bunker mode account built on the PACE rows. It inherits the reference code in [`reference/`](../../reference). It follows `SimpleBunkerModeAccount` of [yoavw/bunker_mode_account](https://github.com/yoavw/bunker_mode_account): every key signs once, and each signature names the key that comes next.
 
 ## Why keys sign once
 

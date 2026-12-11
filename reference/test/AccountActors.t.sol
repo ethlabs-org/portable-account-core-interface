@@ -11,7 +11,7 @@ import {BaseAccount} from "@account-abstraction/contracts/core/BaseAccount.sol";
 import {IAccount} from "@account-abstraction/contracts/interfaces/IAccount.sol";
 import {IEntryPoint} from "@account-abstraction/contracts/interfaces/IEntryPoint.sol";
 import {PackedUserOperation} from "@account-abstraction/contracts/interfaces/PackedUserOperation.sol";
-import {IAuthenticator, ActorConfig, ActorUpdate, IAccountActors} from "../src/IAccountActors.sol";
+import {IAuthenticator, ActorConfig, ActorUpdate, IAccountActors} from "pace/IAccountActors.sol";
 import {AccountActors} from "../src/AccountActors.sol";
 import {ActorCheck} from "../src/ActorCheck.sol";
 import {ActorMigrator} from "../src/ActorMigrator.sol";

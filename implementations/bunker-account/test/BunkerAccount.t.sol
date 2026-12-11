@@ -11,8 +11,8 @@ import {ERC1967Utils} from "@openzeppelin/contracts/proxy/ERC1967/ERC1967Utils.s
 import {MessageHashUtils} from "@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol";
 
 import {ActorConfig, ActorUpdate, IAccountActors} from "pace/IAccountActors.sol";
-import {AccountActors} from "pace/AccountActors.sol";
-import {ActorMigrator} from "pace/ActorMigrator.sol";
+import {AccountActors} from "pace-reference/AccountActors.sol";
+import {ActorMigrator} from "pace-reference/ActorMigrator.sol";
 import {RotatingKeyAuthenticator} from "../src/RotatingKeyAuthenticator.sol";
 import {BunkerAccount} from "../src/BunkerAccount.sol";
 import {BunkerAccountFactory} from "../src/BunkerAccountFactory.sol";

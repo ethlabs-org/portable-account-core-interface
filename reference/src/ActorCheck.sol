@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.28;
 
-import {IAuthenticator} from "./IAccountActors.sol";
+import {IAuthenticator} from "pace/IAccountActors.sol";
 
 /// @title ActorCheck
-/// @notice The part of the signature check that does not touch storage: which actor signed. Every
-///         account uses it, whatever way it stores its rows.
+/// @notice Reference code for the part of the signature check that does not touch storage: which
+///         actor signed. An account can use it whatever way it stores its rows.
 library ActorCheck {
     /// @dev The authenticator of a secp256k1 key. The key's id is its address, and its signature
     ///      is r (32) || s (32) || v (1) with a low s.

@@ -4,12 +4,12 @@ pragma solidity ^0.8.28;
 import {IERC165} from "@openzeppelin/contracts/utils/introspection/IERC165.sol";
 import {ERC1967Utils} from "@openzeppelin/contracts/proxy/ERC1967/ERC1967Utils.sol";
 import {Address} from "@openzeppelin/contracts/utils/Address.sol";
-import {ActorUpdate, IAccountActors} from "./IAccountActors.sol";
+import {ActorUpdate, IAccountActors} from "pace/IAccountActors.sol";
 
 /// @title ActorMigrator
-/// @notice The shared part of `migrate`. It is deployed once, and an account runs it by
-///         DELEGATECALL. It then acts as the account: it writes the account's storage and
-///         replaces the account's code.
+/// @notice Reference code for the shared part of `migrate`. It is deployed once, and an account
+///         runs it by DELEGATECALL. It then acts as the account: it writes the account's storage
+///         and replaces the account's code. A wallet may use it or write the same steps itself.
 ///
 ///         It sets the new code up first and switches last. The new code is run by DELEGATECALL
 ///         while the old code is still in place. A proxy and an EIP-7702 account can both do that.

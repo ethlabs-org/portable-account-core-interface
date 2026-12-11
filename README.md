@@ -6,19 +6,30 @@ An account keeps a list of rows. Each row lets one key act for the account. Ever
 
 Post-quantum keys are the main reason to settle this now. Once an account's secp256k1 key is switched off (EIP-7851), only the account's code can replace the account's code. With PACE, a user who holds only a leanSPHINCS key can still take the account to another wallet.
 
-The standard itself is in [ERC.md](ERC.md). This README goes through it piece by piece: what each piece does, who calls it, which rules apply and what to watch for. It describes the code in `src/` as built on 2026-12-11. That code has the ERC-4337 binding only. Points marked **Open** are not solved in it.
+This README goes through the standard piece by piece: what each piece does, who calls it, which rules apply and what to watch for. Where it describes code, that is the reference code in `reference/` as built on 2026-12-11. That code has the ERC-4337 binding only. Points marked **Open** are not solved in it.
+
+## What the standard is
+
+The standard is one interface and a set of rules.
+
+- **The interface** is [src/IAccountActors.sol](src/IAccountActors.sol), 20 lines of code. It has the row, the `ActorSet` event and five functions. The same file has `IAuthenticator`, the one function of a verifier contract.
+- **The rules** are in [ERC.md](ERC.md). They cover what an interface file cannot say: when the event is logged, what a signature looks like, that the last admin stays, and the order in which `migrate` works.
+
+A wallet meets the standard by giving its own account code the five functions and following the rules. It does not have to use any other code from this repo.
 
 ## Files
 
-| File | What is in it |
-|---|---|
-| [ERC.md](ERC.md) | The ERC-style draft. |
-| [src/IAccountActors.sol](src/IAccountActors.sol) | The interface: the row, the `ActorSet` event and five functions. Also `IAuthenticator`, the one function of a verifier contract. |
-| [src/ActorCheck.sol](src/ActorCheck.sol) | The signature check, as a library with no storage. |
-| [src/AccountActors.sol](src/AccountActors.sol) | The code a wallet inherits. It stores rows at a fixed slot, logs every write, keeps the last admin and holds the ERC-4337 check. |
-| [src/ActorMigrator.sol](src/ActorMigrator.sol) | The shared migrate contract. It is deployed once and does the work of `migrate` for any wallet's code. |
-| [test/AccountActors.t.sol](test/AccountActors.t.sol) | 28 tests on the ERC-4337 EntryPoint v0.9, with four test wallets. |
-| [implementations/](implementations) | Two accounts built on the standard: a lean account with a leanSphincs key, and a bunker mode account. See the last section. |
+| Path | Role | What is in it |
+|---|---|---|
+| [ERC.md](ERC.md) | Standard | The ERC-style draft. |
+| [src/IAccountActors.sol](src/IAccountActors.sol) | Standard | The interface. |
+| [reference/src/AccountActors.sol](reference/src/AccountActors.sol) | Reference | An abstract contract that implements the interface. It stores rows at a fixed slot, logs every write, keeps the last admin and holds the ERC-4337 check. A wallet may inherit it. |
+| [reference/src/ActorCheck.sol](reference/src/ActorCheck.sol) | Reference | The signature check, as a library with no storage. |
+| [reference/src/ActorMigrator.sol](reference/src/ActorMigrator.sol) | Reference | The shared migrate contract. It is deployed once and does the work of `migrate` for any wallet's code. A wallet may call it or write the same steps itself. |
+| [reference/test/AccountActors.t.sol](reference/test/AccountActors.t.sol) | Reference | 28 tests on the ERC-4337 EntryPoint v0.9, with four test wallets. |
+| [implementations/](implementations) | Example | Two accounts built on the reference code: a lean account with a leanSphincs key, and a bunker mode account. See the last section. |
+
+The reference code is one working version of the rules. It is optional, and so are the examples.
 
 ## Run the tests
 
@@ -29,7 +40,7 @@ FOUNDRY_PROFILE=lean forge test
 FOUNDRY_PROFILE=bunker forge test
 ```
 
-The first run tests the standard. The other two test the implementations. The libraries in `lib/` are account-abstraction v0.9.0, OpenZeppelin Contracts v5.1.0, forge-std v1.9.5 and lean-sphincs.
+The first run tests the reference code. The other two test the implementations. The libraries in `lib/` are account-abstraction v0.9.0, OpenZeppelin Contracts v5.1.0, forge-std v1.9.5 and lean-sphincs.
 
 This is a draft for discussion. The code has not been audited.
 
@@ -45,7 +56,7 @@ This is a draft for discussion. The code has not been audited.
 | `setActors` | Account only | Adds, changes and removes rows |
 | `actorStorage` | View | Says how this code stores rows |
 | `migrate` | Account only | Replaces the account's code |
-| `ActorMigrator` | Shared contract | Does the work of `migrate` for any wallet's code |
+| `ActorMigrator` | Shared contract, optional | Does the work of `migrate` for any wallet's code |
 | `authenticate` | View, on the verifier | Says which key signed |
 
 ## 1. The row
@@ -203,7 +214,7 @@ A revert in any step undoes all of them.
 
 **Why the switch comes last.** An EIP-7702 account replaces its code with `SETSELFDELEGATE` (EIP-7851). The instruction only records the new delegate. The protocol writes it when the top-level frame ends. Until then a call to the account runs the old code. So the new code cannot be set up by calling the account. It is set up by `DELEGATECALL` while the old code is still in place. A proxy can do the same, so every account uses one order.
 
-**The shared migrate contract.** Steps 2 to 5 are the same for every wallet. `ActorMigrator` holds them and is deployed once. The account runs it by `DELEGATECALL`, so it reads and writes the account's storage and replaces the account's code. A wallet's own code keeps two things: the check that the caller is the account, and step 1, because only that code knows its own layout. In the reference code that is 24 lines, 15 of them the function that takes the rows out.
+**The shared migrate contract.** Steps 2 to 5 are the same for every wallet. `ActorMigrator` holds them and is deployed once. A wallet may use it or write the steps itself. The account runs it by `DELEGATECALL`, so it reads and writes the account's storage and replaces the account's code. A wallet's own code keeps two things: the check that the caller is the account, and step 1, because only that code knows its own layout. In the reference code that is 24 lines, 15 of them the function that takes the rows out.
 
 Step 5 depends on how the account holds its code.
 
@@ -276,7 +287,7 @@ Step 5 depends on how the account holds its code.
 
 ## Implementations
 
-Two accounts are built on the standard. Each has its own README.
+Two accounts are built on the reference code. Each has its own README.
 
 - **[Lean account](implementations/lean-account).** An ERC-4337 account with an ECDSA key and a leanSphincs key. Both sign every operation, and the ECDSA key can be dropped later. Its own code is 40 lines.
 - **[Bunker mode account](implementations/bunker-account).** An ERC-4337 account whose secp256k1 keys each sign once. Every signature names the next key, and the account retires the key that signed.

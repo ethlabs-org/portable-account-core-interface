@@ -10,8 +10,8 @@ import {IERC1271} from "@openzeppelin/contracts/interfaces/IERC1271.sol";
 import {IERC721Receiver} from "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol";
 import {IERC1155Receiver} from "@openzeppelin/contracts/token/ERC1155/IERC1155Receiver.sol";
 import {ActorConfig, ActorUpdate} from "pace/IAccountActors.sol";
-import {ActorCheck} from "pace/ActorCheck.sol";
-import {AccountActors} from "pace/AccountActors.sol";
+import {ActorCheck} from "pace-reference/ActorCheck.sol";
+import {AccountActors} from "pace-reference/AccountActors.sol";
 
 /// @title BunkerAccount
 /// @notice A bunker mode account on actor rows (IAccountActors). Every key signs once. When the account

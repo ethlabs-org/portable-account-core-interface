@@ -2,7 +2,7 @@
 
 This is an ERC-4337 account with an ECDSA key and a leanSphincs key, built on the PACE rows. It follows the account design of `ethereum/lean-account`: both keys sign every operation, and the ECDSA key can be dropped later so that the account runs on the post-quantum key alone.
 
-The account's own code is 40 lines. Keys, signature checks and the change of code come from the standard in [`src/`](../../src).
+The account's own code is 40 lines. Keys, signature checks and the change of code come from the reference code in [`reference/`](../../reference).
 
 ## What the account does
 

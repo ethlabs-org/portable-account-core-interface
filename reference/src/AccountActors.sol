@@ -3,13 +3,14 @@ pragma solidity ^0.8.28;
 
 import {IERC165} from "@openzeppelin/contracts/utils/introspection/IERC165.sol";
 import {Address} from "@openzeppelin/contracts/utils/Address.sol";
-import {ActorConfig, ActorUpdate, IAccountActors} from "./IAccountActors.sol";
+import {ActorConfig, ActorUpdate, IAccountActors} from "pace/IAccountActors.sol";
 import {ActorCheck} from "./ActorCheck.sol";
 import {ActorMigrator} from "./ActorMigrator.sol";
 
 /// @title AccountActors
-/// @notice The interface with the standard way to store the rows. A wallet's account includes it
-///         unchanged. It holds the three rules.
+/// @notice Reference code for IAccountActors, with the standard way to store the rows. It is
+///         optional: a wallet's account can inherit it, or the wallet builds the interface's
+///         functions into its own code. It holds the three rules.
 ///
 ///         Rule 1, the check: a signature is authenticator (20 bytes) || data. The authenticator
 ///         says which key signed, and the key's row has to name that authenticator.
@@ -18,7 +19,8 @@ import {ActorMigrator} from "./ActorMigrator.sol";
 ///         Rule 3, storage: the code says how it stores the rows. A move to code that stores them
 ///         the same way leaves them in place. A move to other code copies them.
 ///
-/// @dev A wallet adds its own code around this: its ERC-4337 plumbing and its features.
+/// @dev A wallet that inherits it adds its own code around this: its ERC-4337 plumbing and its
+///      features.
 abstract contract AccountActors is IAccountActors, IERC165 {
     /// @notice The shared migrate contract this code hands a move to.
     address public immutable migrator;

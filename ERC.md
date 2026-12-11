@@ -191,10 +191,12 @@ A wallet MAY use this layout or its own. Code that uses it returns `S` from `act
 
 ## Reference Implementation
 
-`src/IAccountActors.sol`, `src/ActorCheck.sol` and `src/AccountActors.sol` hold 139 code lines. `src/ActorMigrator.sol`, the shared migrate contract, holds 57. 28 tests run them on the ERC-4337 EntryPoint v0.9.
+The interface is `src/IAccountActors.sol`, in 20 code lines. The reference code is in `reference/src/`. `ActorCheck.sol` and `AccountActors.sol` hold 119 code lines. `ActorMigrator.sol`, the shared migrate contract, holds 57. 28 tests in `reference/test/` run them on the ERC-4337 EntryPoint v0.9.
+
+A wallet MAY inherit the reference code, copy from it or write the interface's functions into its own account code.
 
 The tests move ERC-1967 proxies, an EIP-7702 account and a proxy that keeps its code in slot 0. Two of them move the EIP-7702 account against a stand-in for `SETSELFDELEGATE`.
 
-`implementations/` holds two accounts built on this code: a lean account with an ECDSA key and a leanSphincs key, and a bunker mode account whose keys sign once.
+`implementations/` holds two accounts built on the reference code: a lean account with an ECDSA key and a leanSphincs key, and a bunker mode account whose keys sign once.
 
 The code has the ERC-4337 binding only. Its nonce key and its validation helper sit in `AccountActors.sol` and would move into a binding file of their own. The rest of the shared code names no transport.

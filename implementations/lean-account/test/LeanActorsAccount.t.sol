@@ -12,8 +12,8 @@ import {UUPSUpgradeable} from "@openzeppelin/contracts/proxy/utils/UUPSUpgradeab
 import {LeanSphincs} from "lean-sphincs/LeanSphincs.sol";
 
 import {ActorConfig, ActorUpdate, IAccountActors} from "pace/IAccountActors.sol";
-import {AccountActors} from "pace/AccountActors.sol";
-import {ActorMigrator} from "pace/ActorMigrator.sol";
+import {AccountActors} from "pace-reference/AccountActors.sol";
+import {ActorMigrator} from "pace-reference/ActorMigrator.sol";
 import {AllOfAuthenticator} from "../src/AllOfAuthenticator.sol";
 import {ILeanSphincs, LeanSphincsAuthenticator} from "../src/LeanSphincsAuthenticator.sol";
 import {LeanActorsAccount} from "../src/LeanActorsAccount.sol";
